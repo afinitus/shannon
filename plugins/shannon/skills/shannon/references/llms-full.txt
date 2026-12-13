@@ -611,7 +611,7 @@ Environment variables always win, so you can override saved config for a single 
 Copy and modify the example configuration:
 
 ```bash
-cp configs/example-config.yaml ./my-app-config.yaml
+cp apps/worker/configs/example-config.yaml ./my-app-config.yaml
 ```
 
 Run with:
