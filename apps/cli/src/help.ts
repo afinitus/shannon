@@ -69,10 +69,14 @@ const COMMAND_HELP: Readonly<Record<string, CommandHelp>> = {
     description: 'Stop everything and permanently remove all Temporal data and volumes.',
   },
   logs: {
-    usage: ['logs [<workspace>]'],
+    usage: ['logs [<workspace>] [--agent <name>]', 'logs [<workspace>] --list-agents'],
     description:
       "Tail a scan's live log until it completes. With no workspace, follows the single running scan, or the most recent workspace when none is running; when several are running, name one.",
-    examples: ['logs', 'logs q1-audit'],
+    options: [
+      ['--agent <name>', "Tail one agent's own log instead of the combined scan log"],
+      ['--list-agents', 'List the agent logs available for the scan, then exit'],
+    ],
+    examples: ['logs', 'logs q1-audit', 'logs q1-audit --list-agents'],
   },
   status: {
     usage: ['status [<workspace>] [--json]'],
